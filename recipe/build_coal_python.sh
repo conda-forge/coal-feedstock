@@ -22,12 +22,17 @@ else
   export Python3_NumPy_INCLUDE_DIR=$BUILD_NUMPY_INCLUDE_DIRS
 fi
 
+# coal looks for Python3 but eigenpy >=4 looks for Python, which is not
+# found when cross-compiling without this hint
+export Python_INCLUDE_DIR=$( $PYTHON -c "import sysconfig; print(sysconfig.get_path('include'))")
+
 # CMAKE_CXX_STANDARD hard coding should be removed in JRLv2
 cmake ${CMAKE_ARGS} .. \
       -GNinja \
       -DCMAKE_BUILD_TYPE=Release \
       -DCMAKE_CXX_STANDARD=17 \
       -DPYTHON_EXECUTABLE=$PYTHON \
+      -DPython_INCLUDE_DIR=$Python_INCLUDE_DIR \
       -DPython3_NumPy_INCLUDE_DIR=$Python3_NumPy_INCLUDE_DIR \
       -DGENERATE_PYTHON_STUBS=$GENERATE_PYTHON_STUBS \
       -DBUILD_PYTHON_INTERFACE=ON \
