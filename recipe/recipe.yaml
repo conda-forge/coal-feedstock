@@ -17,7 +17,7 @@ source:
     - patches/0001-Fix-build-with-python-3.15.patch
 
 build:
-  number: 2
+  number: 3
 
 outputs:
   - package:
@@ -29,7 +29,13 @@ outputs:
           else: build_cppcoal.sh
     requirements:
       build:
-        - ${{ compiler('cxx') }}
+        - if: not win
+          then:
+            - ${{ compiler('c') }}
+            - ${{ compiler('cxx') }}
+          else:
+            - ${{ compiler('clang') }}
+            - ${{ compiler('clangxx') }}
         - ${{ stdlib("c") }}
         - cmake
         - ninja
@@ -86,7 +92,13 @@ outputs:
             - python
             - cross-python_${{ target_platform }}
             - numpy
-        - ${{ compiler('cxx') }}
+        - if: not win
+          then:
+            - ${{ compiler('c') }}
+            - ${{ compiler('cxx') }}
+          else:
+            - ${{ compiler('clang') }}
+            - ${{ compiler('clangxx') }}
         - ${{ stdlib("c") }}
         - cmake
         - ninja
