@@ -1,0 +1,25 @@
+From fc22b3d463944eb449a80ca7fc79d7573906a949 Mon Sep 17 00:00:00 2001
+From: Joris Vaillant <joris.vaillant@inria.fr>
+Date: Tue, 8 Dec 2026 10:29:41 +0100
+Subject: [PATCH] Remove CMake constraint on octomap version
+
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index d851ae54..950a4c15 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -176,7 +176,7 @@ else()
+ endif()
+ 
+ # Optional dependencies
+-ADD_PROJECT_DEPENDENCY(octomap 1.8.0 PKG_CONFIG_REQUIRES "octomap >= 1.8")
++ADD_PROJECT_DEPENDENCY(octomap PKG_CONFIG_REQUIRES "octomap >= 1.8")
+ if(octomap_FOUND)
+   set(COAL_HAS_OCTOMAP TRUE)
+   string(REPLACE "." ";" VERSION_LIST ${octomap_VERSION})
+-- 
+2.55.0
+

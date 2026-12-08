@@ -14,7 +14,10 @@ source:
   url: https://github.com/coal-library/${{ name }}/releases/download/v${{ version }}/${{ name }}-${{ version }}.tar.gz
   sha256: 0a9091aa281f51b9513f11aae39758a6188bca63010524f36b3bdc566381ca4a
   patches:
+    # To remove after this PR: https://github.com/coal-library/coal/pull/794
     - patches/0001-Fix-build-with-python-3.15.patch
+    # To remove after this PR: https://github.com/coal-library/coal/pull/794
+    - patches/0002-Remove-CMake-constraint-on-octomap-version.patch
 
 build:
   number: 4
